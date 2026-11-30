@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "CyberSafe Shield: Student Phishing Blocker",
+  "version": "1.0",
+  "description": "Warns students & gamers before they enter passwords on fake Discord, Steam, and Instagram lookalike domains.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["detector.js"]
+    }
+  ]
+}
