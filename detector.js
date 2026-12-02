@@ -1,37 +1,42 @@
-const scamDomains = [
-  "discordn.com",
-  "discorcl.com",
-  "discord-nitro.com",
-  "discordgift.site",
-  "steamcommunlty.com",
-  "steampowered-gift.com",
-  "instagram-help-center.com",
-  "free-uc-bgmi.com",
-  "valorant-free-points.com"
+const exactScams = [
+  "discordn.com", "discorcl.com", "discord-nitro.com", "discordgift.site",
+  "steamcommunlty.com", "steampowered-gift.com", "instagram-help-center.com",
+  "free-uc-bgmi.com", "valorant-free-points.com"
+];
+
+const officialDomains = [
+  "discord.com", "discordapp.com", "discord.gg",
+  "instagram.com", "steampowered.com", "steamcommunity.com",
+  "google.com", "youtube.com"
+];
+
+const typoPatterns = [
+  /d[i1l]sc[o0]rd/i,
+  /[i1l]nstagr[a@]m/i,
+  /st[e3][a@]mp[o0]w[e3]r/i,
+  /st[e3][a@]mc[o0]mmun/i
 ];
 
 const currentHost = window.location.hostname.toLowerCase();
 
-const isScam = scamDomains.some(domain => currentHost.includes(domain));
+const isOfficial = officialDomains.some(
+  domain => currentHost === domain || currentHost.endsWith("." + domain)
+);
 
-if (isScam) {
+const isExactScam = exactScams.some(domain => currentHost.includes(domain));
+const isLookalike = !isOfficial && typoPatterns.some(regex => regex.test(currentHost));
+
+if (isExactScam || isLookalike) {
   const banner = document.createElement("div");
-  banner.style.position = "fixed";
-  banner.style.top = "0";
-  banner.style.left = "0";
-  banner.style.width = "100%";
-  banner.style.backgroundColor = "#D90429";
-  banner.style.color = "#FFFFFF";
-  banner.style.zIndex = "9999999";
-  banner.style.padding = "20px";
-  banner.style.textAlign = "center";
-  banner.style.fontFamily = "Arial, sans-serif";
-  banner.style.fontSize = "18px";
-  banner.style.fontWeight = "bold";
-  banner.style.boxShadow = "0 4px 12px rgba(0,0,0,0.5)";
+  banner.style.cssText = `
+    position: fixed; top: 0; left: 0; width: 100%; background: #D90429;
+    color: #FFFFFF; z-index: 9999999; padding: 20px; text-align: center;
+    font-family: Arial, sans-serif; font-size: 17px; font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  `;
   banner.innerHTML = `
-    🚨 CYBERSAFE SHIELD WARNING: "${currentHost}" is a known phishing lookalike domain! 
-    Do NOT enter your Discord, Steam, or Instagram password here. Close this tab immediately!
+    🚨 CYBERSAFE SHIELD v1.1 ALERT: "${currentHost}" is flagged as a lookalike phishing domain! 
+    Do NOT enter passwords or scan QR codes here. Close this tab immediately!
   `;
   document.body.prepend(banner);
 }
