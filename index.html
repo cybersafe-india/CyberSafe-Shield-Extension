@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberSafe — Client-Side Phishing Defense & Behavioral Security Research</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #00f5d4;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 1.2rem; color: var(--accent); letter-spacing: 0.5px; }
+    .nav-links a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 0.9rem; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { text-align: center; padding: 72px 0 56px; }
+    .badge {
+      display: inline-block; background: rgba(0, 245, 212, 0.1); color: var(--accent);
+      border: 1px solid rgba(0, 245, 212, 0.3); padding: 4px 14px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 20px;
+    }
+    h1 { font-size: 2.75rem; font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
+    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 680px; margin: 0 auto 32px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 32px; }
+    .btn {
+      padding: 13px 22px; border-radius: 8px; font-weight: 700; text-decoration: none;
+      font-size: 0.95rem; transition: transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #090d16; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    /* Terminal Code Box */
+    .terminal {
+      background: #05080f; border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px 22px; max-width: 640px; margin: 0 auto; text-align: left;
+      font-family: "Courier New", Courier, monospace; font-size: 0.9rem; color: var(--accent);
+    }
+    .terminal span { color: var(--muted); }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.85rem; margin-bottom: 12px; }
+    .section-sub { color: var(--muted); margin-bottom: 32px; }
+
+    /* 3-Step Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+    }
+    .step-num { color: var(--accent); font-family: monospace; font-weight: bold; font-size: 0.9rem; margin-bottom: 8px; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Stats */
+    .stat-num { font-size: 2.4rem; font-weight: 800; color: var(--accent); }
+
+    /* FAQ Accordion */
+    details {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 16px 20px; margin-bottom: 12px; cursor: pointer;
+    }
+    summary { font-weight: 700; font-size: 1rem; }
+    details p { color: var(--muted); margin-top: 10px; font-size: 0.95rem; }
+
+    footer {
+      text-align: center; padding: 40px 0; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand">🛡️ CYBERSAFE</div>
+      <div class="nav-links">
+        <a href="#how-it-works">Architecture</a>
+        <a href="#research">Behavioral Study</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/cybersafe-india/CyberSafe-Shield-Extension" target="_blank">GitHub</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="badge">v1.2 LIVE • CLIENT-SIDE BEHAVIORAL DEFENSE</div>
+      <h1>The real-time security shield for students &amp; gamers.</h1>
+      <p>
+        CyberSafe intercepts lookalike Discord, Steam, and Instagram phishing domains in real time—blurring password inputs and breaking panic clicks before credentials are stolen.
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://tally.so/r/VpJv1M" target="_blank">Run 60-Sec Security Audit 🔒</a>
+        <a class="btn btn-secondary" href="https://tally.so/r/aO4QYq" target="_blank">Take 2-Min Scam Simulator 🎯</a>
+        <a class="btn btn-secondary" href="sandbox.html" target="_blank">Test Live Phishing Sandbox 🧪</a>
+      </div>
+      <div class="terminal">
+        <span>$ status:</span> CyberSafe Shield v1.2 (Manifest V3) — 0 bytes collected<br/>
+        <span>$ engine:</span> Regex Typosquatting + Punycode (xn--) + DOM Password Blur
+      </div>
+    </div>
+
+    <section id="how-it-works">
+      <h2>How CyberSafe Shield works, step by step.</h2>
+      <p class="section-sub">100% local execution inside your browser. Zero tracking, zero cloud servers.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">01. INTERCEPTS</div>
+          <h3>Catches lookalike URLs</h3>
+          <p>Scans hostnames against regex typo patterns (like <code>discordn.com</code>) and Punycode (<code>xn--</code>) homoglyph spoofs at page load.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">02. BLURS &amp; LOCKS</div>
+          <h3>Freezes credential entry</h3>
+          <p>Detects <code>&lt;input type="password"&gt;</code> fields on unverified domains and applies a 6px blur lock so panicked users cannot type passwords.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">03. BREAKS PANIC</div>
+          <h3>Enforces a 3-second pause</h3>
+          <p>Replaces passive banner blindness with a deliberate 3-second cooldown timer, giving students time to verify the URL safely.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Empirical Behavioral Security Study</h2>
+      <p class="section-sub">Measuring how client-side DOM friction reduces credential-theft clicks among teenagers.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-num">65+</div>
+          <h3>Students Tested</h3>
+          <p>Baseline cohort evaluated across 8 real-world social engineering and gaming phishing scenarios.</p>
+        </div>
+        <div class="card">
+          <div class="stat-num">&gt;50%</div>
+          <h3>Alert Verification Gap</h3>
+          <p>Over half of tested students misidentified official vs. spoofed Instagram login alerts under time pressure.</p>
+        </div>
+        <div class="card">
+          <div class="stat-num">100%</div>
+          <h3>Local Privacy</h3>
+          <p>All heuristic inspection runs client-side in JavaScript. No browsing history or user data ever leaves the device.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>Does CyberSafe Shield collect or send my browsing history?</summary>
+        <p>No. Every check runs locally inside your browser tab using client-side JavaScript. Zero analytics, cookies, or URLs are ever transmitted externally.</p>
+      </details>
+      <details>
+        <summary>How is this different from standard browser blocklists?</summary>
+        <p>Static blocklists lag hours or days behind newly registered scam domains. CyberSafe uses regex pattern matching and DOM password-field inspection to catch brand-new lookalike domains on day zero.</p>
+      </details>
+      <details>
+        <summary>How can schools or student clubs use CyberSafe?</summary>
+        <p>Our 2-Minute Scam Simulator, 60-Second Account Audit, and printable Classroom Poster are 100% free with zero login required.</p>
+      </details>
+    </section>
+
+    <footer>
+      Built by CyberSafe Initiative • Open Source under MIT License • Zero Data Collection
+    </footer>
+  </div>
+</body>
+</html>
