@@ -3,184 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberSafe — Client-Side Phishing Defense & Behavioral Security Research</title>
+  <title>CyberSafe — Client-Side Behavioral Phishing Defense</title>
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --border: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --bg: #05070c;
+      --surface: #0c101a;
+      --surface-hover: #121826;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --accent: #00f5d4;
-      --danger: #ef4444;
+      --accent-glow: rgba(0, 245, 212, 0.15);
+      --danger: #ff3b5c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, #0f1c2e 0%, var(--bg) 60%);
       color: var(--text);
       line-height: 1.6;
       padding: 0 20px;
     }
-    .container { max-width: 960px; margin: 0 auto; }
+    .container { max-width: 1020px; margin: 0 auto; }
+
+    /* Navbar */
     nav {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 24px 0; border-bottom: 1px solid var(--border);
+      padding: 22px 0; border-bottom: 1px solid var(--border);
     }
-    .brand { font-weight: 800; font-size: 1.2rem; color: var(--accent); letter-spacing: 0.5px; }
-    .nav-links a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 0.9rem; }
-    .nav-links a:hover { color: var(--text); }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+    .brand span { color: var(--accent); }
+    .nav-links a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
 
     /* Hero */
-    .hero { text-align: center; padding: 72px 0 56px; }
-    .badge {
-      display: inline-block; background: rgba(0, 245, 212, 0.1); color: var(--accent);
-      border: 1px solid rgba(0, 245, 212, 0.3); padding: 4px 14px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 600; margin-bottom: 20px;
+    .hero { text-align: center; padding: 80px 0 60px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-glow); color: var(--accent);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      padding: 6px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.5px; margin-bottom: 24px;
     }
-    h1 { font-size: 2.75rem; font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
-    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 680px; margin: 0 auto 32px; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 32px; }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -1px;
+      line-height: 1.1; margin-bottom: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 680px; margin: 0 auto 36px; }
+
+    /* Interactive Live URL Scanner Box */
+    .scanner-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px; max-width: 680px; margin: 0 auto 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); text-align: left;
+    }
+    .scanner-label { font-family: monospace; font-size: 0.85rem; color: var(--accent); margin-bottom: 10px; display: block; }
+    .scanner-row { display: flex; gap: 10px; }
+    .scanner-input {
+      flex: 1; background: #05070c; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px 16px; color: #fff; font-family: monospace; font-size: 0.95rem; outline: none;
+    }
+    .scanner-input:focus { border-color: var(--accent); }
+    .scanner-btn {
+      background: var(--accent); color: #05070c; border: none; border-radius: 8px;
+      padding: 12px 20px; font-weight: 800; cursor: pointer; font-size: 0.9rem;
+    }
+    .scanner-result {
+      margin-top: 14px; padding: 12px; border-radius: 8px; font-family: monospace;
+      font-size: 0.88rem; display: none;
+    }
+
+    /* Action Buttons */
+    .btn-group { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
     .btn {
       padding: 13px 22px; border-radius: 8px; font-weight: 700; text-decoration: none;
-      font-size: 0.95rem; transition: transform 0.15s;
+      font-size: 0.95rem; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: all 0.2s;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--accent); color: #090d16; }
-    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-
-    /* Terminal Code Box */
-    .terminal {
-      background: #05080f; border: 1px solid var(--border); border-radius: 10px;
-      padding: 18px 22px; max-width: 640px; margin: 0 auto; text-align: left;
-      font-family: "Courier New", Courier, monospace; font-size: 0.9rem; color: var(--accent);
-    }
-    .terminal span { color: var(--muted); }
+    .btn:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .btn-highlight { background: var(--accent); color: #05070c; border-color: var(--accent); }
+    .btn-highlight:hover { background: #00d9bc; }
 
     /* Sections */
-    section { padding: 56px 0; border-top: 1px solid var(--border); }
-    h2 { font-size: 1.85rem; margin-bottom: 12px; }
-    .section-sub { color: var(--muted); margin-bottom: 32px; }
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .sec-tag { font-family: monospace; color: var(--accent); font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; }
+    h2 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .sec-desc { color: var(--muted); max-width: 620px; margin-bottom: 36px; }
 
-    /* 3-Step Grid */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 26px;
+      transition: border-color 0.2s;
     }
-    .step-num { color: var(--accent); font-family: monospace; font-weight: bold; font-size: 0.9rem; margin-bottom: 8px; }
-    .card h3 { font-size: 1.2rem; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card:hover { border-color: rgba(0, 245, 212, 0.4); }
+    .card-code { font-family: monospace; color: var(--accent); font-size: 0.85rem; margin-bottom: 10px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
 
-    /* Stats */
-    .stat-num { font-size: 2.4rem; font-weight: 800; color: var(--accent); }
+    .metric { font-size: 2.6rem; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 10px; }
 
-    /* FAQ Accordion */
     details {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: 16px 20px; margin-bottom: 12px; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px 22px; margin-bottom: 12px; cursor: pointer;
     }
     summary { font-weight: 700; font-size: 1rem; }
-    details p { color: var(--muted); margin-top: 10px; font-size: 0.95rem; }
+    details p { color: var(--muted); margin-top: 10px; font-size: 0.92rem; }
 
-    footer {
-      text-align: center; padding: 40px 0; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.85rem;
-    }
+    footer { text-align: center; padding: 44px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
 <body>
   <div class="container">
     <nav>
-      <div class="brand">🛡️ CYBERSAFE</div>
+      <div class="brand">🛡️ CYBER<span>SAFE</span></div>
       <div class="nav-links">
-        <a href="#how-it-works">Architecture</a>
-        <a href="#research">Behavioral Study</a>
+        <a href="#engine">Heuristic Engine</a>
+        <a href="#study">HCI Research</a>
         <a href="#faq">FAQ</a>
-        <a href="https://github.com/cybersafe-india/CyberSafe-Shield-Extension" target="_blank">GitHub</a>
+        <a href="https://github.com" target="_blank">GitHub ↗</a>
       </div>
     </nav>
 
     <div class="hero">
-      <div class="badge">v1.2 LIVE • CLIENT-SIDE BEHAVIORAL DEFENSE</div>
-      <h1>The real-time security shield for students &amp; gamers.</h1>
+      <div class="pill">● v1.3 LIVE • CLIENT-SIDE BEHAVIORAL SECURITY</div>
+      <h1>Your browser’s defense brain against lookalike phishing.</h1>
       <p>
-        CyberSafe intercepts lookalike Discord, Steam, and Instagram phishing domains in real time—blurring password inputs and breaking panic clicks before credentials are stolen.
+        CyberSafe intercepts spoofed Discord, Steam, Roblox, and Instagram links in real time—blurring password fields and enforcing a 3-second cooldown to break panic-driven credential theft.
       </p>
-      <div class="btn-group">
-        <a class="btn btn-primary" href="https://tally.so/r/VpJv1M" target="_blank">Run 60-Sec Security Audit 🔒</a>
-        <a class="btn btn-secondary" href="https://tally.so/r/aO4QYq" target="_blank">Take 2-Min Scam Simulator 🎯</a>
-        <a class="btn btn-secondary" href="sandbox.html" target="_blank">Test Live Phishing Sandbox 🧪</a>
-        <a class="btn btn-secondary" href="https://tally.so/r/8NQ9Pr" target="_blank">Be a part of our research🔬</a>
+
+      <div class="scanner-box">
+        <span class="scanner-label">$ test-heuristic-engine --url (Try: discordn.com, instagrarn.com, r0blox-gift.com)</span>
+        <div class="scanner-row">
+          <input type="text" id="urlInput" class="scanner-input" placeholder="Enter any suspicious link to test our regex engine..." />
+          <button onclick="testUrl()" class="scanner-btn">Scan URL</button>
+        </div>
+        <div id="scanResult" class="scanner-result"></div>
       </div>
-      <div class="terminal">
-        <span>$ status:</span> CyberSafe Shield v1.2 (Manifest V3) — 0 bytes collected<br/>
-        <span>$ engine:</span> Regex Typosquatting + Punycode (xn--) + DOM Password Blur
+
+      <div class="btn-group">
+        <a class="btn btn-highlight" href="https://tally.so/r/aO4QYq" target="_blank">Launch Interactive Toolkit 🎯</a>
+        <a class="btn" href="sandbox.html" target="_blank">Test Live Password-Blur Sandbox 🧪</a>
+        <a class="btn" href="https://github.com/cybersafe-india/CyberSafe-Shield-Extension" target="_blank">View Open-Source Code (GitHub) 💻</a>
       </div>
     </div>
 
-    <section id="how-it-works">
-      <h2>How CyberSafe Shield works, step by step.</h2>
-      <p class="section-sub">100% local execution inside your browser. Zero tracking, zero cloud servers.</p>
+    <section id="engine">
+      <div class="sec-tag">// ARCHITECTURE</div>
+      <h2>How CyberSafe Shield stops attacks at the DOM level.</h2>
+      <p class="sec-desc">Static blocklists lag behind newly registered scam domains. CyberSafe runs deterministic client-side checks with zero cloud telemetry.</p>
       <div class="grid-3">
         <div class="card">
-          <div class="step-num">01. INTERCEPTS</div>
-          <h3>Catches lookalike URLs</h3>
-          <p>Scans hostnames against regex typo patterns (like <code>discordn.com</code>) and Punycode (<code>xn--</code>) homoglyph spoofs at page load.</p>
+          <div class="card-code">01 / REGEX + PUNYCODE</div>
+          <h3>Catches typosquats on day zero</h3>
+          <p>Matches character substitutions (<code>[i1l]</code>, <code>[o0]</code>) and <code>xn--</code> homoglyph spoofs across gaming and social platforms.</p>
         </div>
         <div class="card">
-          <div class="step-num">02. BLURS &amp; LOCKS</div>
-          <h3>Freezes credential entry</h3>
-          <p>Detects <code>&lt;input type="password"&gt;</code> fields on unverified domains and applies a 6px blur lock so panicked users cannot type passwords.</p>
+          <div class="card-code">02 / DOM PASSWORD LOCK</div>
+          <h3>Blurs credential inputs</h3>
+          <p>Automatically detects <code>&lt;input type="password"&gt;</code> elements on flagged domains and applies a 6px blur lock before typing begins.</p>
         </div>
         <div class="card">
-          <div class="step-num">03. BREAKS PANIC</div>
-          <h3>Enforces a 3-second pause</h3>
-          <p>Replaces passive banner blindness with a deliberate 3-second cooldown timer, giving students time to verify the URL safely.</p>
+          <div class="card-code">03 / BEHAVIORAL FRICTION</div>
+          <h3>Breaks the panic loop</h3>
+          <p>Replaces passive top banners with a mandatory 3-second verification cooldown, overcoming banner blindness under urgency.</p>
         </div>
       </div>
     </section>
 
-    <section id="research">
-      <h2>Empirical Behavioral Security Study</h2>
-      <p class="section-sub">Measuring how client-side DOM friction reduces credential-theft clicks among teenagers.</p>
+    <section id="study">
+      <div class="sec-tag">// EMPIRICAL DATA</div>
+      <h2>Behavioral Security Research Findings</h2>
+      <p class="sec-desc">Quantifying why teenagers fall for social engineering—and how client-side interface friction reduces click-through rates.</p>
       <div class="grid-3">
         <div class="card">
-          <div class="stat-num">65+</div>
-          <h3>Students Tested</h3>
-          <p>Baseline cohort evaluated across 8 real-world social engineering and gaming phishing scenarios.</p>
+          <div class="metric">65+</div>
+          <h3>Baseline Cohort Tested</h3>
+          <p>Evaluated across 8 simulated Discord, Steam, and Instagram phishing traps.</p>
         </div>
         <div class="card">
-          <div class="stat-num">&gt;50%</div>
-          <h3>Alert Verification Gap</h3>
-          <p>Over half of tested students misidentified official vs. spoofed Instagram login alerts under time pressure.</p>
+          <div class="metric">&gt;50%</div>
+          <h3>Alert Verification Failure</h3>
+          <p>Over half of participants misidentified genuine vs. spoofed security alerts under urgency.</p>
         </div>
         <div class="card">
-          <div class="stat-num">100%</div>
-          <h3>Local Privacy</h3>
-          <p>All heuristic inspection runs client-side in JavaScript. No browsing history or user data ever leaves the device.</p>
+          <div class="metric">0 Bytes</div>
+          <h3>Data Collected</h3>
+          <p>100% local execution. No browsing history, credentials, or personal identifiers leave the browser.</p>
         </div>
       </div>
     </section>
 
     <section id="faq">
+      <div class="sec-tag">// DOCUMENTATION</div>
       <h2>Frequently Asked Questions</h2>
       <details>
-        <summary>Does CyberSafe Shield collect or send my browsing history?</summary>
-        <p>No. Every check runs locally inside your browser tab using client-side JavaScript. Zero analytics, cookies, or URLs are ever transmitted externally.</p>
+        <summary>How is CyberSafe different from standard browser blocklists?</summary>
+        <p>Blocklists only catch domains after they are reported. CyberSafe inspects URL patterns and DOM password fields locally in real time, catching brand-new lookalike domains immediately.</p>
       </details>
       <details>
-        <summary>How is this different from standard browser blocklists?</summary>
-        <p>Static blocklists lag hours or days behind newly registered scam domains. CyberSafe uses regex pattern matching and DOM password-field inspection to catch brand-new lookalike domains on day zero.</p>
-      </details>
-      <details>
-        <summary>How can schools or student clubs use CyberSafe?</summary>
-        <p>Our 2-Minute Scam Simulator, 60-Second Account Audit, and printable Classroom Poster are 100% free with zero login required.</p>
+        <summary>Does CyberSafe collect or transmit any browsing data?</summary>
+        <p>No. Every heuristic check runs locally inside your browser tab. Zero analytics, cookies, or URLs are ever sent to external servers.</p>
       </details>
     </section>
 
     <footer>
-      Built by CyberSafe Initiative • Open Source under MIT License • Zero Data Collection
+      CyberSafe Open-Source Security Initiative • MIT License • Built for Student Digital Defense
     </footer>
   </div>
+
+  <script>
+    function testUrl() {
+      const raw = document.getElementById("urlInput").value.trim().toLowerCase();
+      const box = document.getElementById("scanResult");
+      if (!raw) return;
+
+      const host = raw.replace(/^https?:\/\//, "").split("/");
+      const official = ["discord.com", "instagram.com", "steampowered.com", "steamcommunity.com", "roblox.com"];
+      const patterns = [/d[i1l]sc[o0]rd/i, /[i1l]nstagr[a@]m/i, /st[e3][a@]m/i, /r[o0]bl[o0]x/i];
+
+      const isSafe = official.some(d => host === d || host.endsWith("." + d));
+      const isPhish = !isSafe && (host.startsWith("xn--") || patterns.some(r => r.test(host)));
+
+      box.style.display = "block";
+      if (isSafe) {
+        box.style.background = "rgba(0, 245, 212, 0.1)";
+        box.style.color = "#00f5d4";
+        box.textContent = `✅ VERIFIED OFFICIAL DOMAIN: "${host}" is an authentic platform domain.`;
+      } else if (isPhish) {
+        box.style.background = "rgba(255, 59, 92, 0.15)";
+        box.style.color = "#ff3b5c";
+        box.textContent = `🚨 PHISHING BLOCKED: "${host}" matched lookalike heuristic rules! Password fields would be blurred & locked.`;
+      } else {
+        box.style.background = "rgba(148, 163, 184, 0.1)";
+        box.style.color = "#94a3b8";
+        box.textContent = `ℹ️ UNVERIFIED DOMAIN: "${host}" did not match known gaming/social brand spoofs.`;
+      }
+    }
+  </script>
 </body>
 </html>
