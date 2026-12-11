@@ -223,9 +223,9 @@
       const box = document.getElementById("scanResult");
       if (!raw) return;
 
-      const host = raw.replace(/^https?:\/\//, "").split("/");
+      const host = raw.replace(/^https?:\/\//, "").split("/")[0];
       const official = ["discord.com", "instagram.com", "steampowered.com", "steamcommunity.com", "roblox.com"];
-      const patterns = [/d[i1l]sc[o0]rd/i, /[i1l]nstagr[a@]m/i, /st[e3][a@]m/i, /r[o0]bl[o0]x/i];
+      const patterns = [/d[i1l]sc[o0]rd/i, /[i1l]nstagr[a@](m|rn)/i, /st[e3][a@]m/i, /r[o0]bl[o0]x/i];
 
       const isSafe = official.some(d => host === d || host.endsWith("." + d));
       const isPhish = !isSafe && (host.startsWith("xn--") || patterns.some(r => r.test(host)));
@@ -246,5 +246,6 @@
       }
     }
   </script>
+
 </body>
 </html>
