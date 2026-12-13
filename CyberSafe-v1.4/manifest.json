@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "CyberSafe Shield: Student Phishing Blocker",
+  "version": "1.4",
+  "description": "Client-side behavioral phishing defense: catches lookalike domains, blurs password inputs, and enforces 3s verification friction.",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["detector.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
