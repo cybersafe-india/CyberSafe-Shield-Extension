@@ -1,6 +1,6 @@
 # CyberSafe-Shield-Extension
 Open-source Chrome extension protecting students &amp; gamers from Discord, Steam, and Instagram lookalike phishing domains.
-# 🛡️ CyberSafe Shield (v1.0)
+# 🛡️ CyberSafe Shield (v1.4)
 A lightweight, privacy-first Chrome extension built to warn students and gamers in real time before they enter passwords on fake Discord, Steam, and Instagram lookalike domains.
 
 ### ✨ Key Features
@@ -14,4 +14,4 @@ A lightweight, privacy-first Chrome extension built to warn students and gamers 
 3. Turn ON **Developer mode** (toggle switch in the top-right corner).
 4. Click **Load unpacked** (top-left) and select the unzipped folder.
 
-🔗 **Full CyberSafe Toolkit & Scam Simulator:** https://cybersafe-teen.carrd.co/
+🔗 **Full CyberSafe Toolkit & Scam Simulator:** https://cybersafe-india.github.io/CyberSafe-Shield-Extension/
