@@ -15,3 +15,8 @@ A lightweight, privacy-first Chrome extension built to warn students and gamers 
 4. Click **Load unpacked** (top-left) and select the unzipped folder.
 
 🔗 **Full CyberSafe Toolkit & Scam Simulator:** https://cybersafe-india.github.io/CyberSafe-Shield-Extension/
+
+
+### Author Role & Attribution
+- **Author Role:** Designed the teen and gamer phishing threat scenarios (Discord, Steam, Roblox, Instagram, and fake internship fees), authored all three Tally behavioral instruments, structured the 3-second cooldown experiment, and analyzed the cohort data.
+- **Technical Attribution:** The browser extension (Manifest V3) and static web pages were prototyped with AI coding assistance and manually tested by the author.
