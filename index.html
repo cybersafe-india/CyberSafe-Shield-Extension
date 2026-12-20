@@ -39,7 +39,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 <div id="root"></div>
 <script type="text/babel">
 const {useState,useEffect,useRef}=React;
-const L={edge:'https://microsoftedge.microsoft.com/addons/detail/cybersafe-shield-student/anfnjkdhglpcagdlpjahloodmdpgcgih',github:'https://github.com/cybersafe-india/CyberSafe-Shield-Extension',audit:'https://tally.so/r/VpJv1M',study:'https://tally.so/r/8NQ9Pr',sim:'https://tally.so/r/aO4QYq'}; // ← set your real links here
+const L={edge:'https://microsoftedge.microsoft.com/addons/detail/cybersafe-shield-student/anfnjkdhglpcagdlpjahloodmdpgcgih',github:'https://github.com/cybersafe-india/CyberSafe-Shield-Extension',audit:'https://tally.so/r/VpJv1M',sim:'https://tally.so/r/aO4QYq'}; // ← set your real links here
 /* Framer Motion (falls back to plain elements if the CDN is unreachable) */
 const M=window.Motion,cache={};
 const strip=({initial,animate,exit,transition,whileHover,whileTap,whileInView,viewport,variants,layout,...r})=>r;
@@ -224,7 +224,10 @@ function Count({to,from=0,pre='',suf=''}){const [ref,v]=useInView(),[n,setN]=use
 const Research=()=><section id="research" className="scroll-mt-24 max-w-6xl mx-auto px-4 py-16"><Reveal>
  <div className="card spot p-6 sm:p-10"><div className="mono text-xs text-emerald-400 mb-6">Empirical HCI research</div>
   <Reveal className="grid sm:grid-cols-3 gap-8">{[[<Count to={65} suf="+"/>,'Baseline cohort tested','across 8 simulated traps'],[<Count to={50} pre=">" suf="%"/>,'Alert verification failure','under urgency'],[<Count from={128} to={0} suf=" Bytes"/>,'Data collected','nothing leaves your browser']].map(([n,a,b],i)=><div key={i}><div className="mono text-4xl sm:text-5xl font-bold" style={{color:i===2?'#10B981':'#fff'}}>{n}</div><div className="font-semibold mt-2">{a}</div><div className="text-sm text-slate-500">{b}</div><Bar p={[65,52,0][i]} c={['#10B981','#F59E0B','#10B981'][i]}/></div>)}</Reveal>
-  <div className="flex flex-wrap gap-3 mt-10 pt-6 border-t border-white/10"><a href={L.audit} className="btn e">Run 60-Sec Security Audit 🔒</a><a href={L.study} className="btn">Join v1.2 Behavioral Study 🔬</a><a href={L.sim} className="btn">Take 2-Min Scam Simulator 🎯</a></div></div></Reveal></section>
+     <div className="flex flex-wrap items-center gap-3 mt-10 pt-6 border-t border-white/10"><a href={L.sim} className="btn e">Take 2-Min Scam Simulator &amp; Cooldown Study 🎯</a><a href={L.edge} className="btn">Install CyberSafe Shield 🛡</a><a href={L.audit} className="text-xs text-slate-400 hover:text-emerald-400 underline ml-2">60-Sec Security Audit →</a></div>
+
+
+
 
 /* FAQ + footer */
 const QA=[['Does CyberSafe send my browsing data anywhere?','No. Every check runs locally in your browser. There is no analytics, no cloud lookup and no account, so 0 bytes are collected.'],['How does it catch a domain registered today?','It doesn’t use blocklists. Deterministic rules normalize character swaps, measure edit distance to known brands and decode Punycode, so new lookalikes are flagged immediately.'],['Will it break legitimate login pages?','Only flagged domains get the password lock. Verified sites are untouched, and you can always choose Proceed Anyway after the cooldown.'],['Why a 3-second cooldown?','Our HCI research found that over half of people fail to verify an alert when they feel urgency. A short forced pause breaks the reflex without blocking you.'],['Where do I get it, and is it really open source?','Install it on Microsoft Edge from the button above. The full source is MIT-licensed on GitHub, so you can audit every rule.']];
