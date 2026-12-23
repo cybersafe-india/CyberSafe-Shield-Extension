@@ -224,7 +224,8 @@ function Count({to,from=0,pre='',suf=''}){const [ref,v]=useInView(),[n,setN]=use
 const Research=()=><section id="research" className="scroll-mt-24 max-w-6xl mx-auto px-4 py-16"><Reveal>
  <div className="card spot p-6 sm:p-10"><div className="mono text-xs text-emerald-400 mb-6">Empirical HCI research</div>
   <Reveal className="grid sm:grid-cols-3 gap-8">{[[<Count to={65} suf="+"/>,'Baseline cohort tested','across 8 simulated traps'],[<Count to={37} suf="%"/>,'Alert verification failure (24 of 65)','under urgency'],[<Count from={128} to={0} suf=" Bytes"/>,'Data collected','nothing leaves your browser']].map(([n,a,b],i)=><div key={i}><div className="mono text-4xl sm:text-5xl font-bold" style={{color:i===2?'#10B981':'#fff'}}>{n}</div><div className="font-semibold mt-2">{a}</div><div className="text-sm text-slate-500">{b}</div><Bar p={[65,37,0][i]} c={['#10B981','#F59E0B','#10B981'][i]}/></div>)}</Reveal>
-  <div className="flex flex-wrap items-center gap-3 mt-10 pt-6 border-t border-white/10"><a href={L.sim} className="btn e">Take 2-Min Scam Simulator &amp; Cooldown Study 🎯</a><a href={L.edge} className="btn">Install CyberSafe Shield 🛡</a><a href={L.audit} className="text-xs text-slate-400 hover:text-emerald-400 underline ml-2">60-Sec Security Audit →</a></div></div></Reveal></section>
+ <div className="flex flex-wrap items-center gap-3 mt-10 pt-6 border-t border-white/10"><a href={L.sim} className="btn e">Take 2-Min Scam Simulator &amp; Cooldown Study 🎯</a><a href={L.edge} className="btn">Install CyberSafe Shield 🛡</a><a href={L.audit} className="text-xs text-slate-400 hover:text-emerald-400 underline ml-2">60-Sec Security Audit →</a><a href="assets/CyberSafe-Classroom-Poster.pdf" target="_blank" rel="noopener noreferrer" className="text-xs text-slate-400 hover:text-emerald-400 underline ml-2">Download Safety Poster (PDF) 📄</a></div></div></Reveal></section>
+
 
 
 
