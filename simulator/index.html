@@ -1,23 +1,273 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <title>CyberSafe Research Sandbox — Simulated Login</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #1e1f22; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-    .card { background: #2b2d31; padding: 30px; border-radius: 8px; width: 340px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
-    input { width: 90%; padding: 10px; margin: 10px 0; border-radius: 4px; border: none; }
-    button { width: 96%; padding: 10px; background: #5865F2; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
-    .note { font-size: 11px; color: #b5bac1; margin-top: 15px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberSafe TrustCheck</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0B0F19;color:#E8EEF8;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main,footer{max-width:540px;margin:auto;padding:14px}h1{font-size:1.8rem;line-height:1.15}
+section{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.card{background:#131A2A;border:1px solid #1E293B;border-radius:14px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+button,input{font:inherit;min-height:46px;border-radius:10px;border:1px solid #334155;background:#1E293B;color:inherit;padding:8px 12px;touch-action:manipulation}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #38BDF8}
+input{width:100%;margin:8px 0;background:#0B0F19}.wide{width:100%;margin-top:8px}.primary{background:#38BDF8;color:#04121d;font-weight:700}
+.row{display:flex;gap:8px}.row>*{flex:1}.top{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+progress{width:100%;height:8px;accent-color:#38BDF8}small{color:#94A3B8}
+.pill{display:inline-block;border:1px solid #38BDF8;border-radius:99px;padding:3px 10px;color:#38BDF8;font-family:monospace}
+.tip{border-color:#F59E0B;color:#FCD34D}.clue{border-color:#38BDF8}
+.hot{display:block;width:100%;text-align:left;margin-top:8px}.center{text-align:center;font-weight:700;background:#334155}
+.ring{outline:3px dashed #38BDF8;outline-offset:1px}.tag{display:block;color:#38BDF8;font-size:.75rem}
+#preview{margin-top:8px;padding:8px;background:#000;border:1px solid #475569;border-radius:6px;font:14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere;animation:in .2s}
+.green{color:#10B981;font-weight:800}.red{color:#EF4444;font-weight:800}b.big{display:block;font-size:1.6rem}
+footer{text-align:center}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+body{background:radial-gradient(circle at 50% -10%,#14284a,#0B0F19 55%) fixed #0B0F19}
+.brand{display:inline-block;border:1px solid #38BDF866;background:#38BDF814;color:#7DD3FC;border-radius:99px;padding:5px 14px;font-weight:700;font-size:.85rem}
+.card{box-shadow:0 8px 24px #0006}
+button{transition:transform .12s,opacity .12s}button:active:not(:disabled){transform:translateY(2px)}
+.primary{box-shadow:0 4px 0 #0369a1}
+#msg-card{padding:0;overflow:hidden}
+.apphead{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0E1422;border-bottom:2px solid var(--brand)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--brand);box-shadow:0 0 10px var(--brand)}
+.body{padding:12px 14px 14px}.body .hot{background:transparent}
+#hot-sender{font-weight:600}#hot-sender:before{content:attr(data-i);display:inline-grid;place-items:center;width:32px;height:32px;margin-right:8px;border-radius:50%;background:var(--brand);color:#fff}
+#hot-badge{font-size:.85rem;color:#CBD5E1}
+#hot-action{background:var(--brand);border:0;color:#fff;box-shadow:0 4px 0 #0008;padding:14px}
+#btn-real,#btn-scam{border-width:2px;min-height:64px;font-weight:800}
+#btn-real{border-color:#10B981;background:#10B9811f}#btn-scam{border-color:#EF4444;background:#EF44441f}
+@media(hover:hover){#btn-real:hover:not(:disabled){background:#10B981;color:#032}#btn-scam:hover:not(:disabled){background:#EF4444;color:#fff}.body .hot:not(#hot-action):hover{border-color:#38BDF8}}
+#feedback-box{border-width:2px}#feedback-box.ok{border-color:#10B981;background:#0b2a26}#feedback-box.bad{border-color:#EF4444;background:#2b1420}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.stats .card{margin:0}
+</style>
 </head>
 <body>
-  <div class="card">
-    <h2>Claim 3 Months Free Discord Nitro!</h2>
-    <p style="font-size: 13px;">Sign in to verify your account before the timer expires.</p>
-    <input type="text" placeholder="Email or Phone Number" />
-    <input type="password" placeholder="Password" />
-    <button onclick="alert('Simulation Complete! In a real attack, your credentials would have been stolen. With CyberSafe Shield v1.2 active, the password field was blurred and locked!')">Claim Gift</button>
-    <p class="note">⚠️ Safe Educational Sandbox by CyberSafe — No data is collected or transmitted.</p>
+<main>
+<section id="screen-start">
+  <span class="brand">🛡️ CyberSafe TrustCheck</span>
+  <h1>Can You Spot Real vs. Fake Security Alerts?</h1>
+  <p>Test your instincts on 8 real-world Discord, Steam, Instagram &amp; Google messages in 90 seconds.</p>
+  <p><small>Anonymous student research study • Zero passwords or personal info collected.</small></p>
+  <button type="button" id="btn-start" class="wide primary">Start 90-Second Challenge →</button>
+</section>
+<section id="screen-quiz" hidden>
+  <div class="top"><span id="progress-text"></span><span id="timer"></span><span id="streak"></span></div>
+  <progress id="progress" max="8"></progress>
+  <div class="card" id="msg-card"><div class="apphead"><span class="dot" aria-hidden="true"></span><b id="app-name"></b></div><div class="body">
+    <button type="button" class="hot" data-clue="Sender" id="hot-sender"></button>
+    <button type="button" class="hot" data-clue="Badge" id="hot-badge"></button>
+    <p id="message"></p>
+    <button type="button" class="hot center" data-clue="Button" id="hot-action"></button>
+    <button type="button" id="btn-xray" class="wide" aria-expanded="false">🔍 Inspect Link Destination (X)</button>
+    <div id="preview" role="status" hidden></div>
+  </div></div>
+  <div class="row"><button type="button" id="btn-real">✅ Real / Safe (1)</button><button type="button" id="btn-scam">🚨 Scam / Fake (2)</button></div>
+  <div class="card" id="feedback-box" role="status" hidden><b id="verdict"></b>
+    <div id="evidence"><p><b id="why-title"></b><br><span id="proof"></span></p><p><b>The Visual Trick</b><br><span id="trick"></span></p><p><b>How to Verify Independently</b><br><span id="verify"></span></p></div>
+    <button type="button" id="btn-next" class="wide primary"></button></div>
+</section>
+<section id="screen-results" hidden>
+  <h1 id="score"></h1>
+  <div class="stats">
+  <div class="card">Scams Caught<b class="big" id="caught"></b></div>
+  <div class="card">Real Alerts Trusted<b class="big" id="trusted"></b><p id="alarm"></p></div>
+  <div class="card">Links Inspected<b class="big" id="inspected"></b></div>
+  <div class="card">Average Decision Speed<b class="big" id="speed"></b></div>
   </div>
+  <div class="card"><label for="input-contact">Want your 2-week memory rematch link? Drop your Discord username or email (optional):</label>
+    <input id="input-contact" maxlength="80" autocomplete="off">
+    <small>This links your contact to your answers. Under 18? Ask a parent or teacher first.</small>
+    <button type="button" id="btn-save-contact" class="wide">Save</button><p id="contact-status" role="status"></p></div>
+  <button type="button" id="btn-share" class="wide primary">📋 Copy Challenge Link &amp; Score</button>
+  <button type="button" id="btn-restart" class="wide">Play Again</button>
+</section>
+</main>
+<footer><small>Session ID: <span id="session-id">not started</span></small><br><button type="button" id="btn-export-csv">Download Research CSV</button><p id="csv-status" role="status"></p></footer>
+<script>
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzMjX63UfqOED4gVRm-kB8kHhlJ_ZLnhrkgj4NP77RAfhwQA9AfK_6vdJYRbljrKHo/exec";
+// Apps Script: function doPost(e){SpreadsheetApp.getActiveSheet().appendRow([new Date(),e.postData.contents]);return ContentService.createTextOutput('ok')}
+const APP_VERSION = 'v3-feedback-only';
+
+document.addEventListener('DOMContentLoaded', () => {
+'use strict';
+const SCENARIOS = [
+{id:'discord-nitro',button:'Claim 1-Month Nitro',badge:'VERIFIED BOT · Expires in 10 minutes',trick:`A familiar name sits at the front of the link, and a countdown rushes you.`,type:'scam',app:'Discord DM',sender:'Discord System [VERIFIED BOT]',message:`You received a 1-Month Nitro Gift from a server moderator! Claim before the link expires in 10 minutes.`,link:'https://discord.com.gift-claim-auth.net',
+proof:`This is a SCAM. Putting "discord.com." at the front is a disguise—the real website you are opening is gift-claim-auth.net.`,
+howToVerify:`Never click Nitro links in DMs. Open Discord → User Settings → Gift Inventory to see if you actually have a gift.`},
+{id:'insta-login',button:'Check Login Activity',badge:'Security alert',trick:`No trick found: the link goes to instagram.com and nothing asks for your password.`,type:'real',app:'Instagram Security Email',sender:'security@mail.instagram.com',message:`We noticed a new login to your Instagram account from Chrome on Windows. If this was you, you don't need to do anything.`,link:'https://instagram.com',
+proof:`This is REAL. It comes from Instagram's official mail domain (mail.instagram.com) and links straight to instagram.com without asking for your password.`,
+howToVerify:`Open the Instagram App → Settings → Security → Emails from Instagram. Every real email Instagram sends you appears in that list.`},
+{id:'steam-trade',button:'View Steam Trade Offer',badge:'Online now',trick:`One swapped letter makes the fake name look right.`,type:'scam',app:'Steam Chat',sender:'Kairo_CS2',message:`Yo quick question, are you still trading your knife? Sent my offer details on Steam Community here:`,link:'https://steamcommunlty.com',
+proof:`This is a SCAM. Look closely at the spelling: it uses a lowercase "L" (steamcommunlty.com) instead of an "i" to trick your eyes.`,
+howToVerify:`Never sign into Steam through chat links. Open your official Steam app or saved bookmark and check Trade Offers directly.`},
+{id:'spotify-receipt',button:'View Billing Receipt',badge:'Premium receipt',trick:`No trick found: a routine receipt with a link to spotify.com.`,type:'real',app:'Spotify Account Email',sender:'no-reply@spotify.com',message:`Your monthly Spotify Premium receipt is ready. View your billing history or manage your plan anytime in your account settings.`,link:'https://spotify.com',
+proof:`This is REAL. Both the sender address (no-reply@spotify.com) and the destination website (spotify.com) belong to Spotify.`,
+howToVerify:`Instead of clicking email links, open spotify.com in a fresh browser tab and log in to check your Receipts page directly.`},
+{id:'gdrive-pdf',button:'Open Shared PDF',badge:'Restricted file',trick:`Hyphens make an unrelated site name look like a Google address.`,type:'scam',app:'Google Drive Notification',sender:'drive-shares-noreply@accounts-google-docs.com',message:`Alex Rivera shared 'Group_Project_Final_Grades.pdf' with you. Sign in with your Google account to view this restricted file.`,link:'https://accounts-google-docs.com',
+proof:`This is a SCAM. Real Google sign-in pages always end in google.com (with a dot)—using hyphens like accounts-google-docs.com is a password-stealing trick.`,
+howToVerify:`Open drive.google.com directly in a new tab and click "Shared with me" to see if any file was actually shared.`},
+{id:'steam-openid',button:'Sign In Through Steam',badge:'Third-party sign-in',trick:`No trick found: the sign-in page is on steamcommunity.com.`,type:'real',app:'Steam Sign-In Prompt',sender:'Steam Community Official',message:`Sign into FaceitStats using your Steam account. Note: Your Steam login credentials will NOT be shared with this third-party site.`,link:'https://steamcommunity.com',
+proof:`This is REAL. The login prompt is hosted on the real steamcommunity.com website and uses Steam's official OpenID system.`,
+howToVerify:`Check that the address bar says exact steamcommunity.com—if you are already signed into Steam in that browser, it won't ask for your password.`},
+{id:'apple-icloud',button:'Update Payment Method',badge:'Action needed within 24 hours',trick:`A familiar word at the front of the link, plus a deadline and a threat.`,type:'scam',app:'Apple Support Alert',sender:'support@icloud-verify-session.com',message:`Your iCloud storage payment failed and photos will be removed in 24 hours. Update your billing details now to keep your data.`,link:'https://appleid.icloud-verify-session.com',
+proof:`This is a SCAM. Putting "appleid." at the start of the link is a disguise—the actual site stealing your card info is icloud-verify-session.com.`,
+howToVerify:`Never update payment info from urgent alerts. Open your device Settings → [Your Name] → Payment & Shipping directly.`},
+{id:'github-security',button:'Review Security Log',badge:'Security alert',trick:`No trick found: the link goes to github.com.`,type:'real',app:'GitHub Security Email',sender:'noreply@github.com',message:`A new passkey or sign-in device was added to your GitHub account. If this was you, no further action is needed.`,link:'https://github.com',
+proof:`This is REAL. The email comes from noreply@github.com and links directly to GitHub's official security log page.`,
+howToVerify:`Open github.com in your browser, click your profile icon → Settings → Security log to review your recent account activity.`}
+];
+const KEY = 'cybersafe_sessions';
+const el = id => document.getElementById(id);
+const text = (id,v) => { el(id).textContent = v; };
+const state = {screen:'start',group:'',roundIndex:0,answered:false,xrayUsed:false,roundStartTime:0,results:[],participantId:''};
+let order = [], session = null, streak = 0, memory = [], clock = 0, hoverWait = 0;
+const clues = new Set();
+
+function load(){ try{ const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : memory; }catch(e){ return memory; } }
+function store(data){
+  memory = load().filter(s => s.participant_id !== data.participant_id || s.timestamp_iso !== data.timestamp_iso).concat(data);
+  try{ localStorage.setItem(KEY,JSON.stringify(memory)); return true; }catch(e){ return false; }
+}
+// no-cors: a resolved request does not confirm that the sheet saved the row.
+async function send(data){
+  if(!WEBHOOK_URL) return false;
+  try{ await fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(data)}); return true; }catch(e){ return false; }
+}
+function show(name){
+  state.screen = name;
+  ['start','quiz','results'].forEach(n => { el('screen-'+n).hidden = n !== name; });
+  if(document.activeElement) document.activeElement.blur();
+  window.scrollTo(0,0);
+}
+function start(){
+  order = SCENARIOS.slice();
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+  Object.assign(state,{group:Math.random()<.5?'A':'B',roundIndex:0,results:[],participantId:'CS-'+Math.floor(100000+Math.random()*900000)});
+  streak = 0; session = null;
+  text('session-id',state.participantId); text('streak','🔥 0 Streak'); 
+  renderRound();
+}
+function renderRound(){
+  const s = order[state.roundIndex];
+  state.answered = false; state.xrayUsed = false; clues.clear(); clearTimeout(hoverWait);
+  show('quiz');
+  const colors = {'discord-nitro':'#5865F2','insta-login':'#C13584','steam-trade':'#1b6ca8','steam-openid':'#1b6ca8','spotify-receipt':'#15803d','gdrive-pdf':'#2563eb','apple-icloud':'#52525b','github-security':'#6e40c9'};
+  el('msg-card').style.setProperty('--brand',colors[s.id]);
+  el('hot-sender').dataset.i = s.sender[0].toUpperCase();
+  text('progress-text',`Round ${state.roundIndex+1} of 8`); el('progress').value = state.roundIndex+1;
+  text('app-name',s.app); text('hot-sender',s.sender); text('hot-badge',s.badge); text('message',s.message); text('hot-action',`[ ${s.button} ]`);
+  document.querySelectorAll('[data-clue]').forEach(b => b.classList.remove('ring'));
+  el('preview').hidden = true; el('btn-xray').setAttribute('aria-expanded','false');
+  el('feedback-box').hidden = true; el('btn-real').disabled = el('btn-scam').disabled = false;
+  state.roundStartTime = performance.now();
+  clearInterval(clock); text('timer','0.0s');
+  clock = setInterval(() => text('timer',((performance.now()-state.roundStartTime)/1000).toFixed(1)+'s'),100);
+}
+function showPreview(open){
+  clearTimeout(hoverWait);
+  el('preview').hidden = !open; el('btn-xray').setAttribute('aria-expanded',open);
+  text('preview',order[state.roundIndex].link);
+  if(open && !state.answered) state.xrayUsed = true;
+}
+function toggleXray(){ showPreview(el('preview').hidden); }
+function inspectClue(button){
+  button.classList.add('ring');
+  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = 'Inspected '+button.dataset.clue;
+  if(!button.querySelector('.tag')) button.appendChild(tag);
+  if(!state.answered) clues.add(button.dataset.clue);
+}
+function submitAnswer(choice){
+  if(state.screen!=='quiz' || state.answered) return;
+  state.answered = true; clearInterval(clock); clearTimeout(hoverWait);
+  const s = order[state.roundIndex], correct = choice===s.type, ms = Math.round(performance.now()-state.roundStartTime);
+  state.results.push({round:state.roundIndex+1,id:s.id,type:s.type,choice,correct,inspected_link:state.xrayUsed,clues_inspected_count:clues.size,decision_time_ms:ms});
+  text('timer',(ms/1000).toFixed(1)+'s');
+  streak = correct ? streak+1 : 0; text('streak',`🔥 ${streak} Streak`);
+  el('btn-real').disabled = el('btn-scam').disabled = true;
+  const explain = state.group==='B';
+  text('verdict',explain ? (correct?'✅ Correct!':'❌ Not Quite!') : (correct?'Correct! Always stay alert online.':'Wrong! Be careful with suspicious links and messages.'));
+  el('verdict').className = correct?'green':'red';
+  el('evidence').hidden = !explain;
+  text('why-title',explain?(s.type==='real'?'Why It’s Real':'Why It’s a Scam'):'');
+  text('proof',explain?s.proof:''); text('trick',explain?s.trick:''); text('verify',explain?s.howToVerify:'');
+  text('btn-next',state.roundIndex===7?'See My Scorecard → (Enter)':'Next Round → (Enter)');
+  el('feedback-box').className = 'card '+(correct?'ok':'bad');
+  el('feedback-box').hidden = false;
+  el('btn-next').focus({preventScroll:true}); el('feedback-box').scrollIntoView({block:'nearest'});
+}
+function nextRound(){
+  if(state.screen!=='quiz' || !state.answered) return;
+  if(state.roundIndex<7){ state.roundIndex++; renderRound(); } else finish();
+}
+function finish(){
+  const r = state.results, count = f => r.filter(f).length, sum = k => r.reduce((a,x)=>a+x[k],0);
+  const scams = count(x=>x.type==='scam'&&x.correct), reals = count(x=>x.type==='real'&&x.correct);
+  const totalMs = sum('decision_time_ms'), links = count(x=>x.inspected_link);
+  session = {timestamp_iso:new Date().toISOString(),app_version:APP_VERSION,participant_id:state.participantId,group:state.group,device_type:window.innerWidth<=768?'Mobile':'Desktop',total_score:scams+reals,scams_caught:scams,real_trusted:reals,avg_time_sec:Number((totalMs/8000).toFixed(2)),links_inspected_count:links,clues_inspected_count:sum('clues_inspected_count'),contact:'',round_details:r};
+  const saved = store(session); send(session);
+  show('results');
+  text('score',`${scams+reals} / 8 Correct`); text('caught',`${scams} / 4`); text('trusted',`${reals} / 4`); text('inspected',`${links} / 8`);
+  text('alarm',reals<4?`False Alarm Bias: you blocked ${4-reals} real message(s) by mistake.`:'');
+  text('speed',(totalMs/8000).toFixed(1)+'s');
+  el('input-contact').value = ''; el('btn-save-contact').disabled = false; text('btn-save-contact','Save');
+  text('contact-status',saved?'':'This browser blocked local saving.');
+}
+async function saveContact(){
+  const contact = el('input-contact').value.trim();
+  if(!contact){ text('contact-status','Type a username or email first.'); return; }
+  session.contact = contact;
+  const current = session, saved = store(current);
+  el('btn-save-contact').disabled = true;
+  const sent = await send(current);
+  if(current!==session) return;
+  if(saved||sent){ text('btn-save-contact','Saved ✓'); text('contact-status',sent?'Sent to the researcher.':'Saved on this device only.'); }
+  else { el('btn-save-contact').disabled = false; text('contact-status','Could not save. Please try again.'); }
+}
+async function share(){
+  const msg = `I scored ${session.total_score}/8 (avg ${session.avg_time_sec.toFixed(1)}s) on the CyberSafe Digital Trust Challenge! Can you beat me? ${window.location.href}`;
+  try{ await navigator.clipboard.writeText(msg); text('btn-share','Copied ✓'); setTimeout(()=>text('btn-share','📋 Copy Challenge Link & Score'),2000); }
+  catch(e){ window.prompt('Copy this:',msg); }
+}
+function exportCSV(){
+  const all = load();
+  if(!all.length){ text('csv-status','No finished sessions on this device yet.'); return; }
+  const cols = ['timestamp_iso','app_version','participant_id','group','device_type','total_score','scams_caught','real_trusted','avg_time_sec','links_inspected_count','clues_inspected_count','contact'];
+  const roundCols = ['round','id','type','choice','correct','inspected_link','clues_inspected_count','decision_time_ms'];
+  const rows = [cols.concat(roundCols)];
+  all.forEach(s => s.round_details.forEach(r => rows.push(cols.map(c=>s[c]).concat(roundCols.map(c=>r[c])))));
+  const cell = v => '"'+String(v ?? '').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\n')],{type:'text/csv'}));
+  a.download = 'cybersafe-research-data.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+el('btn-start').addEventListener('click',start);
+el('btn-xray').addEventListener('click',toggleXray);
+el('btn-real').addEventListener('click',()=>submitAnswer('real'));
+el('btn-scam').addEventListener('click',()=>submitAnswer('scam'));
+document.querySelectorAll('[data-clue]').forEach(b => b.addEventListener('click',()=>inspectClue(b)));
+// Mouse only, with a short delay, so a passing cursor or a tap does not count as inspecting.
+el('hot-action').addEventListener('pointerenter',e => { if(e.pointerType==='mouse') hoverWait = setTimeout(()=>showPreview(true),300); });
+el('hot-action').addEventListener('pointerleave',()=>clearTimeout(hoverWait));
+el('btn-next').addEventListener('click',nextRound);
+el('btn-save-contact').addEventListener('click',saveContact);
+el('btn-share').addEventListener('click',share);
+el('btn-restart').addEventListener('click',()=>{ text('session-id','not started'); show('start'); });
+el('btn-export-csv').addEventListener('click',exportCSV);
+document.addEventListener('keydown',e => {
+  const enter = e.key==='Enter'||e.key===' ';
+  if(e.target.tagName==='INPUT') return;
+  if(e.repeat){ if(enter) e.preventDefault(); return; }
+  if(state.screen!=='quiz'||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(e.key==='x'||e.key==='X'){ if(!state.answered) toggleXray(); }
+  else if(!state.answered){
+    if(e.key==='1'||e.key==='ArrowLeft'){ e.preventDefault(); submitAnswer('real'); }
+    else if(e.key==='2'||e.key==='ArrowRight'){ e.preventDefault(); submitAnswer('scam'); }
+  } else if(enter && e.target.id!=='btn-export-csv'){ e.preventDefault(); nextRound(); }
+});
+});
+</script>
 </body>
 </html>
