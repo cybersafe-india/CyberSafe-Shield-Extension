@@ -1,44 +1,108 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <style>
-    body {
-      width: 260px;
-      font-family: Arial, sans-serif;
-      background-color: #0B132B;
-      color: #FFFFFF;
-      padding: 16px;
-      text-align: center;
-    }
-    h2 { color: #00F5D4; font-size: 18px; margin-bottom: 8px; }
-    p { font-size: 13px; line-height: 1.4; color: #E0E0E0; }
-    .status {
-      background: #1C2541;
-      border: 1px solid #00F5D4;
-      padding: 8px;
-      border-radius: 6px;
-      margin: 12px 0;
-      font-weight: bold;
-      color: #00F5D4;
-    }
-    a {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 8px 12px;
-      background: #00F5D4;
-      color: #0B132B;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 5px;
-      font-size: 12px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>CyberSafe TrustCheck</title>
+<style>
+:root{--canvas:#020617;--card:#0f172a;--line:#1e293b;--text:#f1f5f9;--muted:#b6c2d4;--safe:#6ee7b7;--warn:#fbbf24;--crit:#f43f5e;--crit-text:#fda4af;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:380px;background:var(--canvas);color:var(--text);font:13px/1.5 var(--sans);padding:12px;color-scheme:dark}
+header,section{margin-bottom:10px}
+h1{font-size:16px;display:flex;align-items:center;gap:8px}
+h2{font-size:13px}
+.ver{font:600 11px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+#zk-badge{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 10px;border:1px solid var(--safe);border-radius:99px;color:var(--safe);font-size:12px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.muted{color:var(--muted);font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+/* popup.js sets data-level on #active-verdict-card: safe | low | caution | high | system */
+#active-verdict-card{--tone:var(--muted);--tone-text:var(--muted);border-left:4px solid var(--tone)}
+#active-verdict-card[data-level="safe"]{--tone:var(--safe);--tone-text:var(--safe)}
+#active-verdict-card[data-level="low"]{--tone:#7dd3fc;--tone-text:#7dd3fc}
+#active-verdict-card[data-level="caution"]{--tone:var(--warn);--tone-text:var(--warn)}
+#active-verdict-card[data-level="high"]{--tone:var(--crit);--tone-text:var(--crit-text)}
+#verdict-badge{color:var(--tone-text);border:1px solid var(--tone);border-radius:6px;padding:2px 8px;font-weight:700;font-size:12px}
+#active-latency{font:12px var(--mono);color:var(--muted)}
+#active-hostname{font:600 15px var(--mono);overflow-wrap:anywhere;margin:8px 0}
+dl{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;border-block:1px solid var(--line);padding:8px 0;margin-bottom:8px}
+dt{color:var(--muted);font-size:12px}
+dd{font-weight:700}
+#tech-risk-score{font:700 20px var(--mono);color:var(--tone-text)}
+#active-evidence-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;max-height:84px;overflow-y:auto;padding:2px}
+#active-evidence-list li{background:var(--canvas);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:12px;overflow-wrap:anywhere}
+
+.bias{display:grid;grid-template-columns:116px 1fr 32px;align-items:center;gap:8px;margin-top:8px}
+.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{display:block;height:100%;width:0;background:var(--warn)}
+.bias output{font:700 12px var(--mono);text-align:right}
+#weakest-bias-callout{margin-top:10px;padding:8px 10px;border:1px solid var(--warn);border-radius:8px;color:var(--warn);font-weight:600}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{padding:8px;text-align:center;display:flex;flex-direction:column-reverse}
+.kpi output{font:700 20px var(--mono)}
+#stat-blocked{color:var(--safe)}
+#stat-bypassed{color:var(--crit-text)}
+button{width:100%;min-height:44px;border-radius:8px;font:700 13px var(--sans);cursor:pointer;margin-top:8px}
+#btn-export-telemetry{background:var(--safe);color:var(--canvas);border:1px solid var(--safe)}
+#btn-reset-stats{background:transparent;color:var(--text);border:1px solid #64748b}
+button:hover{filter:brightness(1.12)}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+#action-status{margin-top:6px;text-align:center;min-height:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
 </head>
 <body>
-  <h2>🛡️ CyberSafe Shield</h2>
-  <div class="status">● Active Protection ON</div>
-  <p>Scanning URLs in real time to block fake Discord, Steam & Instagram phishing domains.</p>
-  <a href="https://cybersafe-teen.carrd.co/" target="_blank">Take the Scam Simulator →</a>
+<header>
+  <h1>CyberSafe TrustCheck <span class="ver">v2.0</span></h1>
+  <p id="zk-badge">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.600-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>
+    0 Bytes Sent • Local Edge AI
+  </p>
+</header>
+
+<main>
+<section id="active-verdict-card" class="card" data-level="system" aria-labelledby="verdict-heading">
+  <h2 id="verdict-heading" class="sr">Current tab verdict</h2>
+  <div class="row">
+    <span id="verdict-badge" role="status">CHECKING…</span>
+    <span><span class="sr">Analysis time </span><span id="active-latency">— ms</span></span>
+  </div>
+  <p id="active-hostname">Reading active tab…</p>
+  <dl>
+    <div><dt>Technical risk</dt><dd id="tech-risk-score">—</dd></div>
+    <div><dt>Psychological bias detected</dt><dd id="active-bias">—</dd></div>
+  </dl>
+  <ul id="active-evidence-list" tabindex="0" aria-label="Technical evidence">
+    <li>No analysis received yet. Reload the page if this stays.</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="mirror-heading">
+  <h2 id="mirror-heading">Cognitive Mirror</h2>
+  <p class="muted">Which of four pressure tactics show up most in your own warnings.</p>
+  <div class="bias"><span>Urgency / Fear</span><div class="track" aria-hidden="true"><span class="fill" id="bias-bar-urgency"></span></div><output id="bias-count-urgency">0</output></div>
+  <div class="bias"><span>Authority</span><div class="track" aria-hidden="true"><span class="fill" id="bias-bar-authority"></span></div><output id="bias-count-authority">0</output></div>
+  <div class="bias"><span>Greed / Reward</span><div class="track" aria-hidden="true"><span class="fill" id="bias-bar-greed"></span></div><output id="bias-count-greed">0</output></div>
+  <div class="bias"><span>Trust / Familiarity</span><div class="track" aria-hidden="true"><span class="fill" id="bias-bar-trust"></span></div><output id="bias-count-trust">0</output></div>
+  <p id="weakest-bias-callout" aria-live="polite">Weakest Cognitive Trigger: not enough data yet</p>
+</section>
+
+<section aria-label="Local session telemetry">
+  <div class="kpis">
+    <div class="card kpi"><span class="muted">Pages Scanned</span><output id="stat-scans">0</output></div>
+    <div class="card kpi"><span class="muted">Threats Intercepted</span><output id="stat-blocked">0</output></div>
+    <div class="card kpi"><span class="muted">Bypassed</span><output id="stat-bypassed">0</output></div>
+  </div>
+  <button type="button" id="btn-export-telemetry">Export Anonymized CISO JSON</button>
+  <button type="button" id="btn-reset-stats">Reset Local Counters</button>
+  <p id="action-status" class="muted" role="status"></p>
+</section>
+</main>
+<script src="popup.js"></script>
 </body>
 </html>

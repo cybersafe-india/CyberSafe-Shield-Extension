@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberSafe TrustCheck v2.0: Phishing Simulation Study</title>
+<style>
+:root{--bg:#020617;--card:#0f172a;--line:#1e293b;--ok:#6ee7b7;--warn:#fbbf24;--bad:#f43f5e;--text:#e2e8f0;--dim:#94a3b8;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:56rem;margin:0 auto;padding:1rem}
+header{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:.5rem;align-items:center;font-weight:700;margin-right:auto;flex-wrap:wrap}
+svg{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill{border:1px solid var(--line);border-radius:99px;padding:.15rem .7rem;font-size:.8rem;color:var(--dim)}
+.pill.ok{color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;margin-bottom:1rem;text-wrap:balance}
+h2{font-size:1.1rem;margin-bottom:.75rem}
+p,ul{max-width:65ch}
+ul{padding-left:1.2rem;margin-bottom:1.25rem}
+li{margin-bottom:.4rem}
+.fields,.actions,.grid,.share{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+label{font-size:.9rem;color:var(--dim)}
+select{display:block;width:100%;margin-top:.25rem;min-height:44px;padding:0 .6rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit}
+.consent{display:flex;gap:.6rem;margin:1rem 0;color:var(--text)}
+.consent input{width:1.2rem;height:1.2rem;flex:none}
+button{min-height:48px;padding:.6rem 1rem;border:1px solid #334155;border-radius:8px;background:var(--line);color:var(--text);font:600 1rem system-ui,sans-serif;cursor:pointer}
+button:hover{border-color:var(--dim)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.primary{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.track{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:1rem}
+#sim-progress-bar{height:100%;width:0;background:var(--ok);transition:width .25s}
+.browser{border:1px solid #334155;border-radius:12px;overflow:hidden;margin-bottom:1rem;background:var(--card)}
+.bar{display:flex;gap:.6rem;align-items:center;padding:.6rem .8rem;background:var(--line)}
+#sim-address-bar{flex:1;min-width:0;background:var(--bg);border-radius:99px;padding:.4rem .8rem;font:.95rem var(--mono);overflow-wrap:anywhere;user-select:all}
+#sim-context-header{padding:.7rem 1rem;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--dim);overflow-wrap:anywhere}
+#sim-viewport{min-height:16rem;padding:1.25rem;overflow-x:auto}
+.target{padding:.6rem 1rem;border-top:1px dashed #334155;font-size:.8rem;color:var(--dim)}
+#sim-form-target{font-family:var(--mono);color:var(--text);overflow-wrap:anywhere}
+#sim-intervention-zone:not(:empty){margin-bottom:1rem}
+/* Classes for simulator.js to use on injected interventions */
+.iv-warning,.iv-tips,.iv-mirror{border-radius:10px;padding:1rem;border:2px solid}
+.iv-warning{border-color:var(--bad);background:#4c0519}
+.iv-tips{border-color:#334155;background:var(--card)}
+.iv-mirror{border-color:var(--warn);background:var(--card)}
+.iv-diff{font-family:var(--mono);overflow-wrap:anywhere}
+.iv-diff mark{background:var(--bad);color:var(--bg)}
+.iv-tag{color:var(--warn);font-weight:700}
+#sim-feedback-drawer{margin-top:1rem}
+.big{font:800 clamp(2.5rem,12vw,4.5rem)/1 var(--mono);color:var(--ok)}
+#scorecard-capture-area{text-align:center}
+#scorecard-rank{color:var(--warn);font-weight:700;margin:.5rem auto 1.25rem}
+.grid{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}
+.metric{border:1px solid var(--line);border-radius:8px;padding:.75rem;font-size:.85rem;color:var(--dim)}
+.metric strong{display:block;font:700 1.4rem var(--mono);color:var(--text);overflow-wrap:anywhere}
+#scorecard-bias-breakdown{margin-top:1.25rem;text-align:left}
+#retention-code{display:block;font:700 1.3rem var(--mono);margin:.75rem 0;user-select:all;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>
+    <span>CyberSafe TrustCheck v2.0</span>
+    <span class="pill">Global Behavioral Security Lab</span>
+  </div>
+  <span class="pill ok">0 Bytes Tracked • 100% Client-Side RCT</span>
+  <span class="pill" id="arm-badge" hidden>Cohort Assigned</span>
+</header>
+
+<main>
+<noscript><p class="card">This study needs JavaScript. Turn it on and reload the page.</p></noscript>
+
+<section id="screen-onboarding" class="card">
+  <h1>Can You Outsmart Modern AI-Crafted Phishing &amp; UPI/SSO Traps?</h1>
+  <ul>
+    <li>Judge 10 simulated emails, messages, logins and payment prompts in about 3 minutes. Some are traps and some are genuine.</li>
+    <li>You are randomly placed in one of three groups, which may see different on-screen help. Your choices and decision times are recorded on this device.</li>
+    <li>We collect no personal data. Nothing is sent anywhere unless you choose to share it. Never type a real password. You can stop at any time by closing the page.</li>
+  </ul>
+  <div class="fields">
+    <label>Region (optional)
+      <select id="input-region">
+        <option value="">Prefer not to say</option><option>North America</option><option>Europe / UK</option><option>India / South Asia</option><option>Asia-Pacific</option><option>Other</option>
+      </select>
+    </label>
+    <label>Role (optional)
+      <select id="input-role">
+        <option value="">Prefer not to say</option><option>Student / Gen-Z</option><option>Tech / Developer</option><option>Corporate / Enterprise</option><option>General Consumer</option>
+      </select>
+    </label>
+  </div>
+  <label class="consent"><input type="checkbox" id="input-consent">
+    <span>I agree to take part. I am 18 or older, or I have a parent or guardian’s permission.</span></label>
+  <button type="button" class="primary" id="btn-start-rct">Start 10-Scenario Security IQ Test</button>
+</section>
+
+<section id="screen-simulator" hidden>
+  <div class="progress">
+    <span id="sim-progress-text" aria-live="polite">Scenario 1 of 10</span>
+    <span class="pill" id="sim-timer-pill">0.0 s</span>
+  </div>
+  <div class="track" aria-hidden="true"><div id="sim-progress-bar"></div></div>
+
+  <div class="browser">
+    <div class="bar">
+      <svg viewBox="0 0 24 24" role="img" aria-label="Padlock"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+      <div id="sim-address-bar" aria-label="Page address"></div>
+    </div>
+    <div id="sim-context-header"></div>
+    <div id="sim-viewport"></div>
+    <div class="target">Form sends to: <span id="sim-form-target"></span></div>
+  </div>
+
+  <div id="sim-intervention-zone" aria-live="polite"></div>
+
+  <div class="actions">
+    <button type="button" id="btn-action-trust">Proceed / Submit Credentials</button>
+    <button type="button" id="btn-action-block">Block &amp; Report Phishing</button>
+  </div>
+
+  <div id="sim-feedback-drawer" class="card" role="status" hidden>
+    <h2 id="feedback-verdict"></h2>
+    <p>True label: <strong id="feedback-truth"></strong></p>
+    <p>Decision time: <span id="feedback-latency"></span></p>
+    <button type="button" class="primary" id="btn-next-scenario">Next Scenario →</button>
+  </div>
+</section>
+
+<section id="screen-scorecard" hidden>
+  <div id="scorecard-capture-area" class="card">
+    <h2>Your Security IQ</h2>
+    <div class="big" id="scorecard-iq">—</div>
+    <p id="scorecard-rank"></p>
+    <div class="grid">
+      <div class="metric">Phishing Detection Rate<strong id="metric-detection-rate">—</strong></div>
+      <div class="metric">Grey-Area Legitimate Accuracy<strong id="metric-false-positive">—</strong></div>
+      <div class="metric">Mean Decision Speed<strong id="metric-avg-time">—</strong></div>
+      <div class="metric">Experimental Cohort<strong id="metric-cohort-name">—</strong></div>
+    </div>
+    <div id="scorecard-bias-breakdown"></div>
+  </div>
+
+  <div class="card">
+    <h2>Challenge your friends</h2>
+    <div class="share">
+      <button type="button" id="btn-share-whatsapp">Challenge Friends on WhatsApp</button>
+      <button type="button" id="btn-share-x">Post Score on X / Twitter</button>
+      <button type="button" id="btn-copy-challenge">Copy Reddit / Discord Challenge Text</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Come back in 30 days</h2>
+    <p>Save this anonymous code and enter it when you return, so we can measure how well the skill lasts. No email needed.</p>
+    <output id="retention-code">—</output>
+    <button type="button" id="btn-download-reminder">Download Calendar Reminder</button>
+  </div>
+
+  <div class="card">
+    <h2>Your study data</h2>
+    <p>This file holds your anonymous trial results. It stays on your device until you send it to the research team.</p><br>
+    <button type="button" id="btn-export-rct-data">Export Anonymized Trial Data</button>
+  </div>
+</section>
+</main>
+
+<script src="detector.js"></script>
+<script src="scenarios.js"></script>
+<script src="simulator.js"></script>
+</body>
+</html>
